@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Islamische Wissensbibliothek - Entdecken Sie wertvolle islamische Lehren und Ressourcen von Sheikh Abdellatif.">
+    <meta name="keywords" content="Sheikh Abdellatif, Islam, Wissen, Hadith, Fiqh, Aqeedah, Tafsir, Sira, Akhlaq">
+    <meta name="author" content="Sheikh Abdellatif">
+    <title>Sheikh Abdellatif - Islamische Wissensbibliothek</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dark-mode">
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <img src="icons/logo.png" alt="Logo" class="logo-icon">
+                <span>Sheikh Abdellatif</span>
+            </a>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Theme umschalten">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <p class="hero-subtitle">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <h1>Sheikh Abdellatif</h1>
+            <p class="hero-description">
+                Islamische Wissensbibliothek - Entdecken Sie wertvolle islamische Lehren und Ressourcen von Sheikh
+                Abdellatif.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- PDF Documents Section -->
+        <section class="pdf-section">
+            <div class="section-header-pdf">
+                <h2 class="section-title-pdf">📚 PDF Bibliothek</h2>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container fade-in">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Durchsuchen Sie die Bibliothek..."
+                    aria-label="Suche">
+            </div>
+
+            <!-- Filters -->
+            <div class="filters fade-in">
+                <span class="filter-label">Kategorien:</span>
+                <button class="filter-btn active" data-category="alle">Alle</button>
+                <button class="filter-btn" data-category="tafsir">Tafsir</button>
+                <button class="filter-btn" data-category="hadith">Hadith</button>
+                <button class="filter-btn" data-category="fiqh">Fiqh</button>
+                <button class="filter-btn" data-category="aqeedah">Aqeedah</button>
+                <button class="filter-btn" data-category="sira">Sira</button>
+                <button class="filter-btn" data-category="akhlaq">Akhlaq</button>
+                <button class="filter-btn" data-category="quran">📖 Quran</button>
+            </div>
+
+            <!-- Quran Audio Player (hidden by default) -->
+            <div class="quran-player-section" id="quranPlayerSection" style="display: none;">
+                <div class="quran-player">
+                    <div class="quran-decoration-top"></div>
+                    <div class="player-info">
+                        <div class="surah-name" id="surahName">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <div class="reciter-name">Sheikh Abdellatif حفظه الله</div>
+                    </div>
+                    <audio id="quranAudio" controls class="audio-player">
+                        <source id="audioSource" src="" type="audio/mpeg">
+                        Ihr Browser unterstützt dieses Audio-Element nicht.
+                    </audio>
+                    <div class="quran-decoration-bottom"></div>
+                </div>
+
+                <div class="quran-list" id="quranList">
+                    <!-- Audio items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- PDF Grid -->
+            <div class="pdf-grid" id="pdfGrid">
+                <!-- PDF cards will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="emptyState">
+                <div class="empty-icon">📚</div>
+                <h3>Keine Ergebnisse gefunden</h3>
+                <p>Versuchen Sie, Ihre Suchkriterien anzupassen oder eine andere Kategorie auszuwählen.</p>
+            </div>
+    </main>
+
+    <!-- PDF Viewer Modal -->
+    <div class="modal" id="pdfModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">PDF Dokument</h2>
+                <button class="modal-close" id="modalClose" aria-label="Schließen">×</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfViewer" class="pdf-iframe"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-dua">
+            <p class="dua-arabic">اللَّهُمَّ بَارِكْ لَهُ فِي عِلْمِهِ وَعَمَلِهِ وَاجْعَلْهُ مِنَ الْهُدَاةِ
+                الْمُهْتَدِينَ</p>
+            <p class="dua-translation">
+                <em>O Allah, segne ihn in seinem Wissen und seinen Taten, und mache ihn zu einem der rechtgeleiteten
+                    Rechtleiter</em>
+            </p>
+            <p class="dua-dedication">🤲 Dua für Sheikh Abdellatif - جَزَاكَ اللهُ خَيْرًا</p>
+        </div>
+
+        <div class="footer-social">
+            <a href="https://www.tiktok.com/@wissen4alle_offiziel?_r=1&_t=ZG-93XVILjukSn" target="_blank"
+                class="footer-social-link" title="TikTok">
+                <img src="ICON/Tiktok.ico" alt="TikTok" class="footer-social-icon"> TikTok
+            </a>
+            <a href="https://www.instagram.com/sheikh_abdellatif?igsh=ZWV2Y21sNmwyajU5" target="_blank"
+                class="footer-social-link" title="Instagram">
+                <img src="ICON/instagram.ico" alt="Instagram" class="footer-social-icon"> Instagram
+            </a>
+            <a href="https://t.me/SheikhAbdellatif" target="_blank" class="footer-social-link" title="Telegram">
+                <img src="ICON/telegram.ico" alt="Telegram" class="footer-social-icon"> Telegram
+            </a>
+            <a href="https://youtube.com/@wissen4alle?si=Uewsz6d2EzJEmQT7" target="_blank" class="footer-social-link"
+                title="YouTube">
+                <img src="ICON/youtube.ico" alt="YouTube" class="footer-social-icon"> YouTube
+            </a>
+        </div>
+        <p>
+            © 2026 Sheikh Abdellatif - Islamische Wissensbibliothek |
+            <span class="footer-accent">Wissen ist Licht</span> |
+            العلم نور
+        </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
