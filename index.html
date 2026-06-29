@@ -10,6 +10,22 @@
     <meta name="author" content="Sheikh Abdellatif">
     <title>Sheikh Abdellatif - Islamische Wissensbibliothek</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icons/logo.png">
+    <link rel="apple-touch-icon" href="icons/logo.png">
+    <meta name="theme-color" content="#2e7d32">
+
+    <!-- Open Graph / Teilen-Vorschau (WhatsApp, Telegram, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sheikh Abdellatif – Islamische Wissensbibliothek">
+    <meta property="og:description"
+        content="PDFs, Quran, Fragen & Antwort, Videos und Livestreams von Sheikh Abdellatif – islamisches Wissen an einem Ort.">
+    <meta property="og:image" content="icons/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sheikh Abdellatif – Islamische Wissensbibliothek">
+    <meta name="twitter:description" content="Islamisches Wissen: PDFs, Quran, Fragen & Antwort, Videos & Livestreams.">
+    <meta name="twitter:image" content="icons/logo.png">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +91,9 @@
                 <button class="filter-btn" data-category="sira">Sira</button>
                 <button class="filter-btn" data-category="akhlaq">Akhlaq</button>
                 <button class="filter-btn" data-category="quran">📖 Quran</button>
+                <button class="filter-btn" data-category="qa">❓ Fragen &amp; Antwort</button>
+                <button class="filter-btn" data-category="videos">🎬 Videos</button>
+                <button class="filter-btn" data-category="livestreams">🔴 Livestreams</button>
             </div>
 
             <!-- Quran Audio Player (hidden by default) -->
@@ -95,6 +114,63 @@
                 <div class="quran-list" id="quranList">
                     <!-- Audio items will be populated by JavaScript -->
                 </div>
+            </div>
+
+            <!-- Fragen & Antwort Section (hidden by default) -->
+            <div class="qa-section" id="qaSection" style="display: none;">
+                <div class="qa-grid" id="qaGrid">
+                    <!-- Q&A cards will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Videos Section (hidden by default) -->
+            <div class="video-section" id="videoSection" style="display: none;">
+                <div class="section-header-pdf">
+                    <h2 class="section-title-pdf">🎬 Videos</h2>
+                </div>
+                <div class="video-controls">
+                    <div class="video-search">
+                        <span class="video-search-icon">🔍</span>
+                        <input type="text" class="video-search-input" id="videoSearchInput"
+                            placeholder="Videos durchsuchen…" aria-label="Videos durchsuchen">
+                    </div>
+                    <select class="video-sort" id="videoSort" aria-label="Videos sortieren">
+                        <option value="newest">Neueste zuerst</option>
+                        <option value="oldest">Älteste zuerst</option>
+                        <option value="az">Titel A–Z</option>
+                    </select>
+                    <span class="video-count" id="videoCount"></span>
+                    <div class="video-tags" id="videoTags"></div>
+                </div>
+                <div class="video-grid" id="videoGrid">
+                    <!-- Video cards will be populated by JavaScript -->
+                </div>
+                <div class="video-sentinel" id="videoSentinel" aria-hidden="true"></div>
+            </div>
+
+            <!-- Livestreams Section (hidden by default) -->
+            <div class="video-section" id="livestreamSection" style="display: none;">
+                <div class="section-header-pdf">
+                    <h2 class="section-title-pdf">🔴 Livestreams</h2>
+                </div>
+                <div class="video-controls">
+                    <div class="video-search">
+                        <span class="video-search-icon">🔍</span>
+                        <input type="text" class="video-search-input" id="livestreamSearchInput"
+                            placeholder="Livestreams durchsuchen…" aria-label="Livestreams durchsuchen">
+                    </div>
+                    <select class="video-sort" id="livestreamSort" aria-label="Livestreams sortieren">
+                        <option value="newest">Neueste zuerst</option>
+                        <option value="oldest">Älteste zuerst</option>
+                        <option value="az">Titel A–Z</option>
+                    </select>
+                    <span class="video-count" id="livestreamCount"></span>
+                    <div class="video-tags" id="livestreamTags"></div>
+                </div>
+                <div class="video-grid" id="livestreamGrid">
+                    <!-- Livestream cards will be populated by JavaScript -->
+                </div>
+                <div class="video-sentinel" id="livestreamSentinel" aria-hidden="true"></div>
             </div>
 
             <!-- PDF Grid -->
@@ -119,6 +195,41 @@
             </div>
             <div class="modal-body">
                 <iframe id="pdfViewer" class="pdf-iframe"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A Viewer Modal -->
+    <div class="modal" id="qaModal">
+        <div class="modal-content qa-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="qaModalTitle">Frage &amp; Antwort</h2>
+                <button class="modal-close" id="qaModalClose" aria-label="Schließen">×</button>
+            </div>
+            <div class="modal-body qa-modal-body">
+                <img id="qaModalImage" class="qa-modal-image" src="" alt="Frage">
+                <div class="qa-modal-answer">
+                    <h3 class="qa-answer-label">Antwort</h3>
+                    <p id="qaModalAnswer" class="qa-answer-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="videoModalTitle">Video</h2>
+                <button class="modal-close" id="videoModalClose" aria-label="Schließen">×</button>
+            </div>
+            <div class="modal-body video-modal-body">
+                <div class="video-player-col">
+                    <div class="video-player-wrap">
+                        <iframe id="videoModalPlayer" class="video-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a id="videoModalYtLink" class="video-yt-link" href="#" target="_blank" rel="noopener">▶ Auf YouTube ansehen ↗</a>
+                </div>
             </div>
         </div>
     </div>
@@ -158,6 +269,9 @@
             العلم نور
         </p>
     </footer>
+
+    <!-- Nach-oben-Button -->
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Nach oben scrollen" title="Nach oben">↑</button>
 
     <!-- JavaScript -->
     <script src="script.js"></script>
